@@ -1,20 +1,32 @@
 # Fjordkraft / Fortum Norge
 
-Contrats spot + marge
+Spot electricity prices plus your supplier margin, for Fjordkraft / Fortum Norge "spot + margin" contracts.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Fjordkraft / Fortum Norge** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+Search for **Fjordkraft / Fortum Norge** in the external integrations store and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Prices come from the free [hvakosterstrommen.no](https://www.hvakosterstrommen.no/strompris-api) service (Nord Pool spot prices): no account and no password. The integration does **not** log in to your Fjordkraft account.
+
+- **Price area** (NO1 to NO5): the area of your home.
+- **Margin (øre/kWh)**: the påslag of your contract, excluding VAT.
+- **VAT**: included (25 %) or excluded. Area NO4 is exempt.
+- **Refresh interval**: 60 to 3600 seconds.
+
+The **Test the price service** button checks the connection. Norway only, cloud access (internet required).
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The _Fjordkraft / Fortum Norge (spot + margin)_ device exposes the price now, the spot price now, the next price and today's average, in NOK/kWh with history. Add it to your dashboard like any device.
+
+## Scenes and dashboards
+
+- **Trigger** _Price level changed_: fired when the price becomes low, normal or high compared with today's average (below 80 %, above 120 %). Variables: `level`, `previous_level`, `price`, `average`, `area`.
+- **Trigger** _Tomorrow's prices published_: fired once per day, around 13:00. Variables: `date`, `average`, `min`, `max`, `area`.
+- **Action** _Refresh the prices_: reads the prices now; outputs `price`, `level`, `area`.
+- **Widget** _Electricity price_: current price, level, today's curve and a refresh button.
 
 ## Help
 

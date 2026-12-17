@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2e4a"/>
+      <stop offset="1" stop-color="#14688a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#sky)"/>
+  <path d="M0 380 L120 250 L210 330 L330 200 L450 340 L560 240 L680 330 L800 260 L800 534 L0 534 Z" fill="#0d3b59"/>
+  <path d="M0 440 Q100 410 200 440 T400 440 T600 440 T800 440 L800 534 L0 534 Z" fill="#1a8aa5"/>
+  <path d="M0 490 Q100 460 200 490 T400 490 T600 490 T800 490 L800 534 L0 534 Z" fill="#0f6f88"/>
+  <polygon points="430,60 330,215 395,215 360,320 480,155 412,155" fill="#ffd23f"/>
+  <text x="400" y="395" font-family="DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="middle">Fjordkraft / Fortum</text>
+  <text x="400" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#cfeaf3" text-anchor="middle">Norge · spot + margin</text>
+</svg>
