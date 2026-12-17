@@ -3,79 +3,188 @@
   "type": "device",
   "name": "Fjordkraft / Fortum Norge",
   "description": {
-    "en": "Contrats spot + marge",
-    "fr": "Intégration Fjordkraft / Fortum Norge pour Gladys Assistant.",
-    "de": "Fjordkraft / Fortum Norge-Integration für Gladys Assistant.",
-    "es": "Integración de Fjordkraft / Fortum Norge para Gladys Assistant."
+    "en": "Spot prices plus your margin for Fjordkraft / Fortum Norge contracts",
+    "fr": "Prix spot + marge pour les contrats Fjordkraft / Fortum Norge",
+    "de": "Spotpreise plus Marge für Fjordkraft- / Fortum-Norge-Verträge",
+    "es": "Precios spot más margen para contratos Fjordkraft / Fortum Norge"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-fjordkraft-fortum-norge:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-fjordkraft-fortum-norge/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Prices come from the free hvakosterstrommen.no service (Nord Pool spot prices). Pick your price area and enter the margin of your contract: no account, no password.",
+        "fr": "Les prix viennent du service gratuit hvakosterstrommen.no (prix spot Nord Pool). Choisissez votre zone de prix et saisissez la marge de votre contrat : pas de compte, pas de mot de passe.",
+        "de": "Die Preise stammen vom kostenlosen Dienst hvakosterstrommen.no (Nord-Pool-Spotpreise). Wählen Sie Ihre Preiszone und geben Sie die Marge Ihres Vertrags ein: kein Konto, kein Passwort.",
+        "es": "Los precios vienen del servicio gratuito hvakosterstrommen.no (precios spot de Nord Pool). Elija su zona de precio e introduzca el margen de su contrato: sin cuenta ni contraseña."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.hvakosterstrommen.no/strompris-api",
+          "label": {
+            "en": "Price service documentation",
+            "fr": "Documentation du service de prix",
+            "de": "Dokumentation des Preisdienstes",
+            "es": "Documentación del servicio de precios"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "price_area",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Price area",
+        "fr": "Zone de prix",
+        "de": "Preiszone",
+        "es": "Zona de precio"
+      },
+      "description": {
+        "en": "The Norwegian electricity price area of your home.",
+        "fr": "La zone de prix de l'électricité norvégienne de votre logement.",
+        "de": "Die norwegische Strompreiszone Ihres Zuhauses.",
+        "es": "La zona de precio eléctrico noruega de su hogar."
+      },
+      "required": true,
+      "default": "NO1",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "NO1",
+          "label": {
+            "en": "NO1 – Oslo / East",
+            "fr": "NO1 – Oslo / Est",
+            "de": "NO1 – Oslo / Ost",
+            "es": "NO1 – Oslo / Este"
+          }
+        },
+        {
+          "value": "NO2",
+          "label": {
+            "en": "NO2 – Kristiansand / South",
+            "fr": "NO2 – Kristiansand / Sud",
+            "de": "NO2 – Kristiansand / Süd",
+            "es": "NO2 – Kristiansand / Sur"
+          }
+        },
+        {
+          "value": "NO3",
+          "label": {
+            "en": "NO3 – Trondheim / Central",
+            "fr": "NO3 – Trondheim / Centre",
+            "de": "NO3 – Trondheim / Mitte",
+            "es": "NO3 – Trondheim / Centro"
+          }
+        },
+        {
+          "value": "NO4",
+          "label": {
+            "en": "NO4 – Tromsø / North (no VAT)",
+            "fr": "NO4 – Tromsø / Nord (sans TVA)",
+            "de": "NO4 – Tromsø / Nord (ohne MwSt.)",
+            "es": "NO4 – Tromsø / Norte (sin IVA)"
+          }
+        },
+        {
+          "value": "NO5",
+          "label": {
+            "en": "NO5 – Bergen / West",
+            "fr": "NO5 – Bergen / Ouest",
+            "de": "NO5 – Bergen / West",
+            "es": "NO5 – Bergen / Oeste"
+          }
+        }
+      ]
+    },
+    {
+      "key": "margin",
+      "type": "number",
+      "label": {
+        "en": "Margin (øre/kWh)",
+        "fr": "Marge (øre/kWh)",
+        "de": "Marge (øre/kWh)",
+        "es": "Margen (øre/kWh)"
+      },
+      "description": {
+        "en": "The supplier's påslag added to the spot price, excluding VAT.",
+        "fr": "Le påslag du fournisseur ajouté au prix spot, hors TVA.",
+        "de": "Der Påslag des Lieferanten auf den Spotpreis, ohne MwSt.",
+        "es": "El påslag del proveedor añadido al precio spot, sin IVA."
+      },
+      "placeholder": {
+        "en": "e.g. 4.9",
+        "fr": "ex. 4.9",
+        "de": "z. B. 4.9",
+        "es": "p. ej. 4.9"
+      },
+      "required": false,
+      "default": 0,
+      "min": -100,
+      "max": 1000
+    },
+    {
+      "key": "vat",
+      "type": "select",
+      "label": {
+        "en": "VAT (25 %)",
+        "fr": "TVA (25 %)",
+        "de": "MwSt. (25 %)",
+        "es": "IVA (25 %)"
+      },
+      "description": {
+        "en": "Show prices with or without VAT (area NO4 is exempt).",
+        "fr": "Afficher les prix avec ou sans TVA (la zone NO4 est exonérée).",
+        "de": "Preise mit oder ohne MwSt. anzeigen (Zone NO4 ist befreit).",
+        "es": "Mostrar precios con o sin IVA (la zona NO4 está exenta)."
+      },
+      "required": false,
+      "default": "included",
+      "options": [
+        {
+          "value": "included",
+          "label": {
+            "en": "Included",
+            "fr": "Incluse",
+            "de": "Inklusive",
+            "es": "Incluido"
+          }
+        },
+        {
+          "value": "excluded",
+          "label": {
+            "en": "Excluded",
+            "fr": "Exclue",
+            "de": "Exklusive",
+            "es": "Excluido"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often prices are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des prix, en secondes (une minute minimum).",
+        "de": "Wie oft die Preise gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los precios, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +194,261 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_prices",
+      "label": {
+        "en": "Test the price service",
+        "fr": "Tester le service de prix",
+        "de": "Preisdienst testen",
+        "es": "Probar el servicio de precios"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_level_changed",
+      "label": {
+        "en": "Price level changed",
+        "fr": "Niveau de prix changé",
+        "de": "Preisniveau geändert",
+        "es": "Nivel de precio cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The price moved to low, normal or high compared with today's average.",
+        "fr": "Le prix passe à bas, normal ou élevé par rapport à la moyenne du jour.",
+        "de": "Der Preis wechselt im Vergleich zum Tagesdurchschnitt auf niedrig, normal oder hoch.",
+        "es": "El precio pasa a bajo, normal o alto respecto a la media del día."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New level",
+            "fr": "Nouveau niveau",
+            "de": "Neues Niveau",
+            "es": "Nuevo nivel"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "low",
+              "label": {
+                "en": "Low",
+                "fr": "Bas",
+                "de": "Niedrig",
+                "es": "Bajo"
+              }
+            },
+            {
+              "value": "normal",
+              "label": {
+                "en": "Normal",
+                "fr": "Normal",
+                "de": "Normal",
+                "es": "Normal"
+              }
+            },
+            {
+              "value": "high",
+              "label": {
+                "en": "High",
+                "fr": "Élevé",
+                "de": "Hoch",
+                "es": "Alto"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "level",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New level",
+            "fr": "Nouveau niveau",
+            "de": "Neues Niveau",
+            "es": "Nuevo nivel"
+          }
+        },
+        {
+          "key": "previous_level",
+          "type": "string",
+          "label": {
+            "en": "Previous level",
+            "fr": "Niveau précédent",
+            "de": "Vorheriges Niveau",
+            "es": "Nivel anterior"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (NOK/kWh)",
+            "fr": "Prix (NOK/kWh)",
+            "de": "Preis (NOK/kWh)",
+            "es": "Precio (NOK/kWh)"
+          }
+        },
+        {
+          "key": "average",
+          "type": "number",
+          "label": {
+            "en": "Today's average (NOK/kWh)",
+            "fr": "Moyenne du jour (NOK/kWh)",
+            "de": "Tagesdurchschnitt (NOK/kWh)",
+            "es": "Media del día (NOK/kWh)"
+          }
+        },
+        {
+          "key": "area",
+          "type": "string",
+          "label": {
+            "en": "Price area",
+            "fr": "Zone de prix",
+            "de": "Preiszone",
+            "es": "Zona de precio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tomorrow_prices_published",
+      "label": {
+        "en": "Tomorrow's prices published",
+        "fr": "Prix de demain publiés",
+        "de": "Preise für morgen veröffentlicht",
+        "es": "Precios de mañana publicados"
+      },
+      "description": {
+        "en": "The spot prices of the next day are available (around 13:00).",
+        "fr": "Les prix spot du lendemain sont disponibles (vers 13 h).",
+        "de": "Die Spotpreise für den nächsten Tag sind verfügbar (gegen 13 Uhr).",
+        "es": "Los precios spot del día siguiente están disponibles (hacia las 13 h)."
+      },
+      "variables": [
+        {
+          "key": "date",
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "fr": "Date",
+            "de": "Datum",
+            "es": "Fecha"
+          }
+        },
+        {
+          "key": "average",
+          "type": "number",
+          "label": {
+            "en": "Average (NOK/kWh)",
+            "fr": "Moyenne (NOK/kWh)",
+            "de": "Durchschnitt (NOK/kWh)",
+            "es": "Media (NOK/kWh)"
+          }
+        },
+        {
+          "key": "min",
+          "type": "number",
+          "label": {
+            "en": "Lowest (NOK/kWh)",
+            "fr": "Minimum (NOK/kWh)",
+            "de": "Niedrigster (NOK/kWh)",
+            "es": "Mínimo (NOK/kWh)"
+          }
+        },
+        {
+          "key": "max",
+          "type": "number",
+          "label": {
+            "en": "Highest (NOK/kWh)",
+            "fr": "Maximum (NOK/kWh)",
+            "de": "Höchster (NOK/kWh)",
+            "es": "Máximo (NOK/kWh)"
+          }
+        },
+        {
+          "key": "area",
+          "type": "string",
+          "label": {
+            "en": "Price area",
+            "fr": "Zone de prix",
+            "de": "Preiszone",
+            "es": "Zona de precio"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh the prices",
+        "fr": "Actualiser les prix",
+        "de": "Preise aktualisieren",
+        "es": "Actualizar los precios"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the prices now and return the current price and level.",
+        "fr": "Lit les prix maintenant et renvoie le prix et le niveau actuels.",
+        "de": "Liest die Preise jetzt und liefert aktuellen Preis und Niveau.",
+        "es": "Lee los precios ahora y devuelve el precio y el nivel actuales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (NOK/kWh)",
+            "fr": "Prix (NOK/kWh)",
+            "de": "Preis (NOK/kWh)",
+            "es": "Precio (NOK/kWh)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisniveau",
+            "es": "Nivel de precio"
+          }
+        },
+        {
+          "key": "area",
+          "type": "string",
+          "label": {
+            "en": "Price area",
+            "fr": "Zone de prix",
+            "de": "Preiszone",
+            "es": "Zona de precio"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "spot_prices",
+      "label": {
+        "en": "Electricity price",
+        "fr": "Prix de l'électricité",
+        "de": "Strompreis",
+        "es": "Precio de la electricidad"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current price, level and today's price curve.",
+        "fr": "Prix actuel, niveau et courbe des prix du jour.",
+        "de": "Aktueller Preis, Niveau und heutiger Preisverlauf.",
+        "es": "Precio actual, nivel y curva de precios de hoy."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["NO"]
 }

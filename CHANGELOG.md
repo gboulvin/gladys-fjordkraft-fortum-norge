@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Fjordkraft / Fortum Norge integration, created from the Gladys JavaScript template.
+- "Spot + margin" contract device (Norway, cloud): price now, spot price, next price and today's average in NOK/kWh, from the free hvakosterstrommen.no service, with the user's margin and VAT.
+- Scene triggers `price_level_changed` and `tomorrow_prices_published`, scene action `refresh_prices`, dashboard widget `spot_prices`, "Test the price service" button.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, scene trigger/action, widget and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-fjordkraft-fortum-norge/commits/main

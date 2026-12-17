@@ -2,7 +2,7 @@
   "name": "gladys-fjordkraft-fortum-norge",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant integration for Fjordkraft / Fortum Norge spot + margin electricity prices.",
   "type": "module",
   "main": "index.js",
   "scripts": {
