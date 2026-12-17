@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the Fjordkraft / Fortum Norge integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, scene trigger/action, widget and the Open-Meteo example.
 
-[Unreleased]: https://github.com/gboulvin/gladys-fjordkraft-fortum-norge/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-fjordkraft-fortum-norge/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-fjordkraft-fortum-norge/releases/tag/v1.1.0
