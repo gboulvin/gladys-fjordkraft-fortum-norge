@@ -8,8 +8,8 @@
     "de": "Spotpreise plus Marge für Fjordkraft- / Fortum-Norge-Verträge",
     "es": "Precios spot más margen para contratos Fjordkraft / Fortum Norge"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-fjordkraft-fortum-norge:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/gboulvin/gladys-fjordkraft-fortum-norge:1.1.1",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-fjordkraft-fortum-norge/main/cover.png",
   "categories": ["energy"],

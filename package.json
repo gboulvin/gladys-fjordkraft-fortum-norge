@@ -1,6 +1,6 @@
 {
   "name": "gladys-fjordkraft-fortum-norge",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Gladys Assistant integration for Fjordkraft / Fortum Norge spot + margin electricity prices.",
   "type": "module",
