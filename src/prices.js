@@ -25,18 +25,20 @@ const dayCache = new Map();
 
 const round4 = (value) => Math.round(value * 10000) / 10000;
 
+// Built once: an Intl formatter holds native memory the GC does not see, so
+// creating one at every call grows the container's memory.
+const OSLO_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Oslo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  hourCycle: 'h23',
+});
+
 const osloParts = (date) => {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Europe/Oslo',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      hourCycle: 'h23',
-    })
-      .formatToParts(date)
-      .map((part) => [part.type, part.value]),
+    OSLO_FORMATTER.formatToParts(date).map((part) => [part.type, part.value]),
   );
   return { date: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
 };
